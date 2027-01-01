@@ -280,6 +280,7 @@ struct NodePrefs {
 	char wifi_ssid[33];
 	char wifi_pwd[64];
 	uint8_t wifi_enabled;           // 1 = join wifi_ssid when set (upstream default)
+	uint8_t joystick_auto_lock;     // 1 = lock after idle (default), 0 = manual lock only
 };
 
 /* Range guards for prefs that came off flash: a blob can be intact and
@@ -433,6 +434,7 @@ static inline void sanitizeNodePrefs(NodePrefs* p) {
 	p->rx_boost            = saneBool<uint8_t>(p->rx_boost, 1);
 	p->fem_rxgain          = saneBool<uint8_t>(p->fem_rxgain, 1);
 	p->wake_on_msg         = saneBool<uint8_t>(p->wake_on_msg, 1);
+	p->joystick_auto_lock  = saneBool<uint8_t>(p->joystick_auto_lock, 1);
 	p->v_contact_enabled   = saneBool<uint8_t>(p->v_contact_enabled, 1);
 	/* Never let a corrupt byte take the radio off the air or hide BLE — both
 	 * remove the only ways left to fix the node. */
@@ -576,6 +578,7 @@ static inline void initNodePrefs(NodePrefs* prefs) {
 	prefs->lowbatt_resume_mv = LOWBATT_RESUME_DEFAULT_MV;
 	prefs->eco_on = 0;
 	prefs->wake_on_msg = 1;           // Default ON — wake display when message arrives
+	prefs->joystick_auto_lock = 1;   // Default ON — lock the joystick UI after inactivity
 	prefs->display_rotate = 0;        // Default OFF — panel in the stock case orientation
 	prefs->input_rotate = 0;          // Default OFF — joystick axes as the board wires them
 	prefs->v_contact_enabled = 1;     // Default ON — v-contact loopback admin chat (companion)
