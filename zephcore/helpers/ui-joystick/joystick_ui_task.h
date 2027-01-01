@@ -397,7 +397,7 @@ private:
 	void renderAlertOverlay();
 
 	/* Screen lock */
-	static constexpr uint32_t LOCK_AFTER_MS = 60000UL;
+	static constexpr uint32_t LOCK_AFTER_MS = 0UL;
 	bool _locked;
 	uint8_t _lock_step;
 	void renderLockOverlay();
