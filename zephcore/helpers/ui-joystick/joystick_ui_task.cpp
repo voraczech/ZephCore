@@ -69,7 +69,7 @@ void JoystickUITask::lockTimerCb(struct k_timer *t)
 void JoystickUITask::scheduleLockTimer()
 {
 	k_timer_stop(&_lock_timer);
-	if (LOCK_AFTER_MS > 0) {
+	if (isAutoLockEnabled()) {
 		k_timer_start(&_lock_timer, K_MSEC(LOCK_AFTER_MS), K_NO_WAIT);
 	}
 }
@@ -1145,6 +1145,19 @@ void JoystickUITask::adjustScreenOff(int32_t delta_ms)
 	mc_display_set_auto_off_ms(_screen_off_ms);
 	mc_display_reset_auto_off();
 	mesh_save_screen_off_secs((uint16_t)(_screen_off_ms / 1000));
+}
+
+bool JoystickUITask::isAutoLockEnabled() const
+{
+	return !_prefs || _prefs->joystick_auto_lock != 0;
+}
+
+void JoystickUITask::toggleAutoLock()
+{
+	if (!_prefs) return;
+	_prefs->joystick_auto_lock = isAutoLockEnabled() ? 0 : 1;
+	scheduleLockTimer();
+	mesh_save_prefs();
 }
 
 void JoystickUITask::cyclePathHashMode()
