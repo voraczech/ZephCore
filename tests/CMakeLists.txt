@@ -68,6 +68,11 @@ execute_process(COMMAND "${Python3_EXECUTABLE}"
   COMMAND_ERROR_IS_FATAL ANY)
 execute_process(COMMAND "${Python3_EXECUTABLE}"
   "${CMAKE_CURRENT_LIST_DIR}/support/extract_functions.py"
+  "${JOYSTICK_UI}/joystick_ui_task.cpp" "${CMAKE_CURRENT_BINARY_DIR}/joystick_lock.inc"
+  JoystickUITask::scheduleLockTimer JoystickUITask::isAutoLockEnabled JoystickUITask::toggleAutoLock
+  COMMAND_ERROR_IS_FATAL ANY)
+execute_process(COMMAND "${Python3_EXECUTABLE}"
+  "${CMAKE_CURRENT_LIST_DIR}/support/extract_functions.py"
   "${JOYSTICK_UI}/screens/screen_helpers.h" "${CMAKE_CURRENT_BINARY_DIR}/joystick_helpers.inc"
   formatMessageOrigin gpsSmoothHeading
   COMMAND_ERROR_IS_FATAL ANY)
@@ -145,6 +150,7 @@ add_executable(zephcore_unit
   unit/joystick_login_tests.cpp
   unit/contacts_save_tests.cpp
   unit/joystick_message_tests.cpp
+  unit/joystick_lock_tests.cpp
   unit/route_hold_tests.cpp
   unit/chat_contacts_tests.cpp
   unit/client_acl_tests.cpp
