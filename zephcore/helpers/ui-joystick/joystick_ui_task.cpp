@@ -69,7 +69,9 @@ void JoystickUITask::lockTimerCb(struct k_timer *t)
 void JoystickUITask::scheduleLockTimer()
 {
 	k_timer_stop(&_lock_timer);
-	k_timer_start(&_lock_timer, K_MSEC(LOCK_AFTER_MS), K_NO_WAIT);
+	if (LOCK_AFTER_MS > 0) {
+		k_timer_start(&_lock_timer, K_MSEC(LOCK_AFTER_MS), K_NO_WAIT);
+	}
 }
 
 void JoystickUITask::onDisplayStateChanged()
