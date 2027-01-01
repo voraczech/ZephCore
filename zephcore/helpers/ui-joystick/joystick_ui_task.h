@@ -106,6 +106,8 @@ public:
 	void toggleBatteryDisplayMode() { _battery_display_mode = (_battery_display_mode + 1) % 2; }
 	uint32_t getScreenOffMillis() const { return _screen_off_ms; }
 	void adjustScreenOff(int32_t delta_ms);
+	bool isAutoLockEnabled() const;
+	void toggleAutoLock();
 	uint8_t getBrightness() const { return _brightness; }
 	void adjustBrightness(int delta);
 	bool getWakeOnMsg() const { return _wake_on_msg; }
@@ -397,7 +399,7 @@ private:
 	void renderAlertOverlay();
 
 	/* Screen lock */
-	static constexpr uint32_t LOCK_AFTER_MS = 0UL;
+	static constexpr uint32_t LOCK_AFTER_MS = 60000UL;
 	bool _locked;
 	uint8_t _lock_step;
 	void renderLockOverlay();
