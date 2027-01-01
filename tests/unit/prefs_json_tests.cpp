@@ -202,3 +202,26 @@ TEST(pjson_tz_fraction, "UNIT-PJSON-009", "A quarter-hour timezone survives pref
     CHECK(companionPrefsFromJson(q, u));
     CHECK(q.tz_offset == 5.5f);
 }
+
+TEST(pjson_joystick_auto_lock, "UNIT-PJSON-010", "Joystick auto-lock defaults on and preserves both choices in companion prefs") {
+    NodePrefs q = defaults();
+    CHECK(q.joystick_auto_lock == 1);
+    MemStream old("{zc:{scr_off:30}}");
+    CHECK(companionPrefsFromJson(q, old));
+    CHECK(q.joystick_auto_lock == 1 && q.screen_off_secs == 30);
+    for (uint8_t enabled : {0, 1}) {
+        q.joystick_auto_lock = enabled;
+        MemStream s;
+        CHECK(companionPrefsToJson(q, s));
+        NodePrefs restored = defaults();
+        CHECK(companionPrefsFromJson(restored, s));
+        CHECK(restored.joystick_auto_lock == enabled && restored.screen_off_secs == 30);
+    }
+    MemStream bad("{zc:{auto_lock:2}}");
+    CHECK(companionPrefsFromJson(q, bad));
+    CHECK(q.joystick_auto_lock == 1);
+    NodePrefs legacy = defaults();
+    auto bytes = companionFile(sample());
+    CHECK(companionPrefsDecode(legacy, bytes.data(), bytes.size()));
+    CHECK(legacy.joystick_auto_lock == 1);
+}
