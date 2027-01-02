@@ -35,7 +35,7 @@ enum SysDevItem { SYSDEV_BUZZER=0, SYSDEV_BLUETOOTH, SYSDEV_OFFGRID, SYSDEV_LEDS
  * SYSDSP_INPUT_ROTATE is unconditional: the axis swap is ours, not the
  * panel's, so it works everywhere — including boards whose screen cannot
  * rotate but whose stick still ends up upside down in a custom case. */
-enum SysDspItem { SYSDSP_BRIGHT=0, SYSDSP_SCROFF, SYSDSP_BATT, SYSDSP_WAKE,
+enum SysDspItem { SYSDSP_BRIGHT=0, SYSDSP_SCROFF, SYSDSP_LOCK, SYSDSP_BATT, SYSDSP_WAKE,
 #if MC_DISPLAY_ROTATE_SUPPORTED
 									SYSDSP_ROTATE,
 #endif
@@ -110,6 +110,7 @@ int SystemScreen::render(JoystickDisplay &display)
 		const char *items[SYSDSP_COUNT];
 		items[SYSDSP_BRIGHT] = bright_label;
 		items[SYSDSP_SCROFF] = scroff_label;
+		items[SYSDSP_LOCK] = _task->isAutoLockEnabled() ? "Auto lock: ON" : "Auto lock: OFF";
 		items[SYSDSP_BATT] = batt_label;
 		items[SYSDSP_WAKE] = _task->getWakeOnMsg() ? "Wake on msg: ON" : "Wake on msg: OFF";
 #if MC_DISPLAY_ROTATE_SUPPORTED
@@ -246,6 +247,10 @@ bool SystemScreen::handleInput(char c)
 			switch (_selected) {
 			case SYSDSP_BRIGHT: _task->adjustBrightness(5); return true;
 			case SYSDSP_SCROFF: _task->adjustScreenOff(5000L); return true;
+			case SYSDSP_LOCK:
+				_task->toggleAutoLock();
+				_task->showAlert(_task->isAutoLockEnabled() ? "Auto lock: ON" : "Auto lock: OFF", 1000);
+				return true;
 			case SYSDSP_BATT:
 				_task->toggleBatteryDisplayMode();
 				_task->showAlert(_task->getBatteryDisplayMode() == 1 ? "Battery: Voltage" : "Battery: Percent", 1000);
