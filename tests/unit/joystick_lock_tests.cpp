@@ -32,7 +32,7 @@ struct JoystickUITask {
 
 }  // namespace
 
-TEST(joystick_auto_lock, "UNIT-JOY-005", "Disabling auto-lock cancels the timer, preserves display timeout, and re-enabling restarts it") {
+TEST(joystick_auto_lock, "UNIT-JOY-007", "Disabling auto-lock cancels the timer, preserves display timeout, and re-enabling restarts it") {
     NodePrefs prefs;
     initNodePrefs(&prefs);
     prefs.screen_off_secs = 30;
